@@ -1,22 +1,13 @@
-# Core Deep Learning & Policy Optimization
 torch>=2.3.1
 transformers>=4.51.0
 peft>=0.13.0
 accelerate>=0.34.0
-
-# Shared Semantic Encoder & Retrieval Infrastructure
 sentence-transformers>=3.1.0
 faiss-cpu>=1.8.0
 rank-bm25>=0.2.2
-
-# Knowledge Graph & External Corpus Interfaces
 SPARQLWrapper>=2.0.0
 requests>=2.31.0
-
-# Data Processing, Configuration & Utilities
 numpy>=1.26.0
 PyYAML>=6.0.1
 tqdm>=4.66.0
-
-# Testing
 pytest>=8.0.0
