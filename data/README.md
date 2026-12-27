@@ -11,18 +11,14 @@ Place the official Train/Val/Test splits and incomplete triple files under `data
 ```text
 data/BRINK/
 ├── Family-Incomplete/
-│   ├── graph_incomplete.tsv      # tab-separated (head, relation, tail)
 │   ├── train.jsonl               # 1,749 queries
 │   ├── val.jsonl                 # 218 queries
 │   └── test.jsonl                # 198 queries
 ├── FB15k-237-Incomplete/
-│   ├── graph_incomplete.tsv      # 198,183 triples
-│   ├── entity_names.tsv          # entity_id \t readable_name
 │   ├── train.jsonl               # 4,374 queries
 │   ├── val.jsonl                 # 535 queries
 │   └── test.jsonl                # 540 queries
 └── Wikidata5m-Incomplete/
-    ├── entity_names.tsv
     ├── train.jsonl               # 27,720 queries
     ├── val.jsonl                 # 3,466 queries
     └── test.jsonl                # 3,465 queries
