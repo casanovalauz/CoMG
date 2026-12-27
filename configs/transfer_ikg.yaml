@@ -1,0 +1,25 @@
+# Zero-shot cross-KG transfer from Wikidata5m-Incomplete to IKG-CWQ / IKG-WebQSP (0%-80% deletion)
+model:
+  backbone_name: Qwen/Qwen3-8B
+  enable_thinking: false
+  eval_temperature: 0.0
+  max_new_tokens: 256
+
+memory:
+  rrf_kappa: 60
+  num_anchors: 3
+  retrieval_budget_k: 3
+  max_reasoning_depth: 4
+
+data:
+  dataset_name: IKG-CWQ
+  dataset_dir: data/IKG-CWQ
+  kg_backend: sparql
+  sparql_endpoint: http://localhost:8890/sparql
+  deletion_rate: 0.4
+  private_id_mode: false
+
+output_dir: outputs/transfer_ikg_cwq_40
+seed: 42
+eval_seeds: [13, 25, 42, 99, 123]
+num_workers: 3

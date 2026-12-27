@@ -1,0 +1,60 @@
+# Default configuration for BRINK benchmarks (Family-Incomplete, FB15k-237-Incomplete, Wikidata5m-Incomplete)
+model:
+  backbone_name: Qwen/Qwen3-8B
+  torch_dtype: bfloat16
+  use_kv_cache: true
+  enable_thinking: false
+  max_new_tokens: 256
+  train_temperature: 0.7
+  train_top_p: 0.95
+  eval_temperature: 0.0
+
+memory:
+  encoder_model: sentence-transformers/all-MiniLM-L6-v2
+  embedding_dim: 384
+  rrf_kappa: 60
+  num_anchors: 3
+  retrieval_budget_k: 3
+  max_reasoning_depth: 4
+  wiki_chunk_tokens: 500
+  min_active_rule_conf: 0.5
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+sft:
+  offline_bfs_max_len: 3
+  epochs: 2
+  learning_rate: 2.0e-4
+  batch_size: 16
+
+grpo:
+  group_size: 4
+  sem_penalty_eta: 0.1
+  clip_epsilon: 0.2
+  kl_beta: 0.05
+  adv_eps: 1.0e-8
+  learning_rate: 1.0e-5
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  max_grad_norm: 1.0
+  prompt_batch_size: 16
+  epochs: 2
+  max_steps: null
+  relation_stratified: false
+
+data:
+  dataset_name: FB15k-237-Incomplete
+  dataset_dir: data/BRINK/FB15k-237-Incomplete
+  kg_backend: local
+  private_id_mode: false
+
+output_dir: outputs/brink_fb15k237_qwen3_8b
+seed: 42
+eval_seeds: [13, 25, 42, 99, 123]
+num_workers: 3

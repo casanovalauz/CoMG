@@ -1,0 +1,23 @@
+# Entity Anonymization (Private ID) faithfulness evaluation on FB15k-237-Incomplete (Table 4)
+model:
+  backbone_name: Qwen/Qwen3-8B
+  enable_thinking: false
+  eval_temperature: 0.0
+  max_new_tokens: 256
+
+memory:
+  rrf_kappa: 60
+  num_anchors: 3
+  retrieval_budget_k: 3
+  max_reasoning_depth: 4
+
+data:
+  dataset_name: FB15k-237-Incomplete
+  dataset_dir: data/BRINK/FB15k-237-Incomplete
+  kg_backend: local
+  private_id_mode: true
+
+output_dir: outputs/private_id_fb15k237_qwen3_8b
+seed: 42
+eval_seeds: [13, 25, 42, 99, 123]
+num_workers: 3

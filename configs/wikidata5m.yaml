@@ -1,0 +1,34 @@
+# Large-scale Wikidata5m-Incomplete training (800 relation-stratified GRPO steps)
+model:
+  backbone_name: Qwen/Qwen3-8B
+  enable_thinking: false
+  max_new_tokens: 256
+
+memory:
+  rrf_kappa: 60
+  num_anchors: 3
+  retrieval_budget_k: 3
+  max_reasoning_depth: 4
+
+grpo:
+  group_size: 4
+  sem_penalty_eta: 0.1
+  clip_epsilon: 0.2
+  kl_beta: 0.05
+  learning_rate: 1.0e-5
+  prompt_batch_size: 16
+  epochs: 1
+  max_steps: 800
+  relation_stratified: true
+  eval_every_steps: 100
+
+data:
+  dataset_name: Wikidata5m-Incomplete
+  dataset_dir: data/BRINK/Wikidata5m-Incomplete
+  kg_backend: sparql
+  sparql_endpoint: http://localhost:8890/sparql
+  private_id_mode: false
+
+output_dir: outputs/brink_wikidata5m_qwen3_8b
+seed: 42
+eval_seeds: [13, 25, 42, 99, 123]
